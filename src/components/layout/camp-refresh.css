@@ -1,0 +1,63 @@
+/* EnglishCamp refresh: solid, quiet surfaces so lessons carry the colour. Loads after liquid-glass.css. */
+.camp-workspace.camp-workspace {
+  --g-card: var(--color-surface); --g-sheen: linear-gradient(transparent, transparent);
+  --g-nav: var(--color-surface); --g-control: var(--color-surface); --g-pill: var(--camp-purple-soft);
+  --g-rim: var(--color-border-default); --g-card-shadow: none; --g-nav-shadow: none;
+  --g-control-shadow: none; --g-pill-shadow: none;
+}
+.camp-workspace :is(.camp-toolbar, .camp-sidebar, .camp-learning-rail, .camp-mobile-nav) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.camp-workspace .camp-mobile-nav { box-shadow: 0 6px 20px rgb(30 12 55 / .12) !important; }
+.camp-workspace .camp-mobile-nav a span { font-size: 11px; }
+.camp-workspace .camp-mobile-nav a[aria-current="page"] span { color: var(--camp-control-ink); }
+/* Learning home: the two actions sit on the violet panel, so they override the glass button tints. */
+.camp-workspace.camp-workspace .camp-home .camp-home-intro .camp-home-actions a:first-child button:not(#_):not(#__) { background: #fff !important; color: var(--camp-art-dark) !important; border-color: #fff !important; box-shadow: none !important; }
+.camp-workspace.camp-workspace .camp-home .camp-home-intro .camp-home-actions a:last-child button:not(#_):not(#__) { background: transparent !important; color: #fff !important; border-color: #ffffff80 !important; box-shadow: none !important; }
+
+/* Practice and Dashboard: a shorter header, so the next thing to do shows on the first screen. */
+.camp-workspace.camp-workspace .camp-frame main.camp-content .camp-hub-hero { box-shadow: none; }
+.camp-workspace .camp-frame main.camp-content .camp-hub-hero::before { content: none; }
+.camp-workspace .camp-frame main.camp-content .camp-hub-hero .camp-lesson-eyebrow { display: none; }
+.camp-workspace .camp-frame main.camp-content .camp-hub-stats dt { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
+.camp-workspace .camp-frame main.camp-content .camp-hub-today-tile small { text-transform: none; letter-spacing: 0; font-size: 12px; }
+@media (max-width: 640px) {
+  .camp-workspace .camp-frame main.camp-content .camp-hub-hero { gap: 12px; padding: 16px; }
+  .camp-workspace .camp-frame main.camp-content .camp-hub-hero-art { display: none; }
+  .camp-workspace .camp-frame main.camp-content .camp-hub-hero-main p { font-size: 14px; line-height: 1.5; }
+  .camp-workspace .camp-frame main.camp-content .camp-hub-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .camp-workspace .camp-frame main.camp-content .camp-hub-stats > div { padding: 8px 4px; text-align: center; border-radius: 12px; }
+  .camp-workspace .camp-frame main.camp-content .camp-hub-stats dt { font-size: 11px; }
+  .camp-workspace .camp-frame main.camp-content .camp-hub-stats dd { font-size: 18px; justify-content: center; }
+  /* Quick access as an icon grid: three across instead of two, without the arrows. */
+  .camp-workspace .camp-frame main.camp-content .camp-dash-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .camp-workspace .camp-frame main.camp-content .camp-dash-quick .camp-dash-quick-card { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; min-height: 96px; padding: 10px 4px; text-align: center; }
+  .camp-workspace .camp-frame main.camp-content .camp-dash-quick .camp-dash-quick-card .camp-library-card-copy { justify-items: center; }
+  .camp-workspace .camp-frame main.camp-content .camp-dash-quick .camp-dash-quick-card strong { font-size: 12.5px; line-height: 1.25; }
+  .camp-workspace .camp-frame main.camp-content .camp-dash-quick .camp-library-card-arrow { display: none; }
+}
+
+/* Courses and lessons: flat surfaces, sentence-case labels, shorter headers and module cards. */
+.camp-workspace.camp-workspace .camp-frame main.camp-content :is(.camp-course-v2-hero, .camp-course-v2-next, .camp-course-v2-card, .camp-lesson-head, .camp-module-pager-link, .camp-lesson-practice-head) { background: var(--color-surface); box-shadow: none; }
+.camp-workspace .camp-frame main.camp-content :is(.camp-course-v2-card, .camp-module-pager-link):hover { border-color: var(--camp-control-ink); box-shadow: none; transform: none; }
+.camp-workspace .camp-frame main.camp-content :is(.camp-lesson-eyebrow, .camp-course-v2-next small, .camp-module-pager-link small, .camp-lesson-onpage > span, .camp-lesson-activity-meta span:first-child) { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+.camp-workspace .camp-frame main.camp-content .camp-lesson-tabs { background: var(--color-surface); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 6px 18px -14px rgb(30 12 55 / .35); }
+.camp-workspace .camp-frame main.camp-content .camp-lesson-tabs > button[aria-selected="true"] { background: var(--camp-purple-soft); box-shadow: none; }
+@container camp-main (max-width: 679px) {
+  /* Course header: progress ring beside the title instead of on its own row above it. */
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-hero { grid-template-columns: minmax(0, 1fr) 76px; align-items: start; gap: 12px; padding: 16px; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-ring { order: 0; justify-self: end; width: 76px; height: 76px; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-ring strong { margin: 0; font-size: 18px; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-ring small { display: none; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-hero h1 { font-size: 22px !important; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-sub { font-size: 14px; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-filters { flex-wrap: wrap; }
+  /* Module cards: tighter, so more of the course fits on one screen. */
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-grid { gap: 10px; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-card { gap: 8px; padding: 14px; border-radius: 16px; }
+  .camp-workspace .camp-frame main.camp-content .camp-course-v2-card > p { display: none; }
+  .camp-workspace .camp-frame main.camp-content .camp-lesson-head { gap: 10px; padding: 14px; border-radius: 18px; }
+  .camp-workspace .camp-frame main.camp-content .camp-lesson-title-row { gap: 10px; }
+  .camp-workspace .camp-frame main.camp-content .camp-lesson-title-row h1 { font-size: 20px !important; }
+  .camp-workspace .camp-frame main.camp-content .camp-lesson-title-row p { font-size: 14px; }
+  .camp-workspace .camp-frame main.camp-content .camp-lesson-tabs > button { flex-direction: row; justify-content: center; gap: 6px; min-height: 44px; }
+  .camp-workspace .camp-frame main.camp-content .camp-lesson-tab-num { width: 24px; height: 24px; font-size: 12px; }
+}

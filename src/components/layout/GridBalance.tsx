@@ -5,6 +5,7 @@ import { watchTableScrollers } from "@/lib/tableScroll";
 import "./symmetry.css";
 import "./page-polish.css";
 import "./liquid-glass.css";
+import "./camp-refresh.css";
 import "./glass-tables.css";
 import "./practice-design.css";
 import "../practice/practice-hub.css";

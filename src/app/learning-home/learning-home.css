@@ -1,13 +1,16 @@
 .camp-home { width: min(100%, 1080px); margin-inline: auto; padding-block-end: 48px; }
-.camp-home-intro { padding-block: clamp(28px, 6vw, 72px) clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--color-border-default); }
-.camp-home-eyebrow { color: var(--camp-control-ink); font: 700 .78rem/1 var(--font-display); letter-spacing: .16em; text-transform: uppercase; }
-.camp-frame main.camp-content .camp-home-intro h1 { max-width: 15ch; margin-top: 16px; color: var(--color-text-primary); font: 800 clamp(2.25rem, 6vw, 4.25rem)/1.04 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
-.camp-home-intro h1 span { color: var(--camp-control-ink); }
-.camp-home-lead { max-width: 46ch; margin-top: 18px; color: var(--color-text-secondary); font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.65; }
-.camp-home .camp-home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; justify-content: flex-start; }
-.camp-home .camp-home-stats { margin-top: 20px; color: var(--color-text-secondary); font-size: .9rem; }
-.camp-home-stats strong { color: var(--color-text-primary); }
-.camp-home-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-block: 32px 56px; overflow: hidden; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-border-default); }
+.camp-home-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 8px; padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-2xl); background: linear-gradient(150deg, var(--camp-art-dark), var(--camp-purple)); color: #fff; }
+.camp-home-intro-copy { min-width: 0; }
+.camp-frame main.camp-content .camp-home-intro h1 { max-width: 16ch; color: #fff; font: 800 clamp(1.75rem, 3.6vw, 2.75rem)/1.12 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.camp-frame main.camp-content .camp-home-lead { max-width: 44ch; margin-top: 12px; color: #fff; font-size: 1rem; line-height: 1.6; }
+.camp-home .camp-home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; justify-content: flex-start; }
+.camp-home .camp-home-intro .camp-home-actions button { min-height: 48px; border: 1px solid #fff; box-shadow: none; }
+.camp-home .camp-home-intro .camp-home-actions a:first-child button { background: #fff; color: var(--camp-art-dark); }
+.camp-home .camp-home-intro .camp-home-actions a:last-child button { background: transparent; color: #fff; border-color: #ffffff80; }
+.camp-home .camp-home-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.camp-frame main.camp-content .camp-home-stats { margin-top: 16px; color: #fff; font-size: .9rem; }
+.camp-home-fox { flex: none; width: clamp(150px, 18vw, 220px); height: auto; }
+.camp-home-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-block: 20px 40px; overflow: hidden; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-border-default); }
 .camp-home-tool { display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 18px; background: var(--color-surface); transition: background-color .15s ease; }
 .camp-home-tool:hover { background: var(--camp-purple-soft); }
 .camp-home-tool:focus-visible { outline: 2px solid var(--camp-focus); outline-offset: -4px; }
@@ -20,8 +23,11 @@
 .camp-home-courses header p { max-width: 60ch; margin-top: 8px; color: var(--color-text-secondary); font-size: .92rem; line-height: 1.6; }
 .camp-home-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--camp-control-ink); font-weight: 700; font-size: .9rem; }
 @media (max-width: 1399px) { .camp-home-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .camp-home-fox { display: none; } }
 @media (max-width: 560px) {
-  .camp-home-tools { grid-template-columns: minmax(0, 1fr); margin-block: 24px 40px; }
+  .camp-home-tools { margin-block: 16px 32px; }
+  .camp-home-tool { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
+  .camp-home-tool > svg:last-child { display: none; }
   .camp-home .camp-home-actions { display: grid; }
   .camp-home-actions a, .camp-home-actions button { width: 100%; justify-content: center; }
 }

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
@@ -25,16 +26,18 @@ export default function Home() {
   return (
     <div className="camp-home">
       <section className="camp-home-intro" aria-labelledby="home-heading">
-        <p className="camp-home-eyebrow">EnglishCamp</p>
-        <h1 id="home-heading">Your path from <span>IELTS Band 4 to 8+</span></h1>
-        <p className="camp-home-lead">Short lessons, real practice and timed mock exams. Pick up where you are today.</p>
-        <div className="camp-home-actions">
-          <Link href="/dashboard">
-            <Button size="lg">{xp > 0 ? "Continue Learning" : "Start Learning"}<ArrowRight className="w-4 h-4" /></Button>
-          </Link>
-          <Link href="/levels/band4-5"><Button variant="secondary" size="lg">Browse Courses</Button></Link>
+        <div className="camp-home-intro-copy">
+          <h1 id="home-heading">Your path from IELTS Band 4 to 8+</h1>
+          <p className="camp-home-lead">Short lessons, real practice and timed mock exams. Pick up where you are today.</p>
+          <div className="camp-home-actions">
+            <Link href="/dashboard">
+              <Button size="lg">{xp > 0 ? "Continue Learning" : "Start Learning"}<ArrowRight className="w-4 h-4" /></Button>
+            </Link>
+            <Link href="/levels/band4-5"><Button variant="secondary" size="lg">Browse Courses</Button></Link>
+          </div>
+          {xp > 0 && <p className="camp-home-stats"><strong>{xp}</strong> XP, <strong>{streak}</strong> day streak</p>}
         </div>
-        {xp > 0 && <p className="camp-home-stats"><strong>{xp}</strong> XP <span aria-hidden="true">·</span> <strong>{streak}</strong> day streak</p>}
+        <Image className="camp-home-fox" src="/media/brand/englishcamp-mascot-256.png" alt="" width={256} height={256} priority unoptimized />
       </section>
 
       <nav className="camp-home-tools" aria-label="Study tools">
