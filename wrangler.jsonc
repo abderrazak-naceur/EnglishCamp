@@ -9,7 +9,7 @@
     {
       "binding": "LEARNERS_DB",
       "database_name": "englishcamp-learners",
-      "database_id": "850283ff-e819-4c4f-8ed2-86360dcdb37d",
+      "database_id": "0a2356cd-f6a5-404a-a8e7-cee265a10d83",
       "migrations_dir": "migrations"
     }
   ],

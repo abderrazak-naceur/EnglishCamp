@@ -1,6 +1,7 @@
 /** Static course pages + a small API Worker. Never copies local secrets or edits source pages. */
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { spawnSync } = require('node:child_process');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
@@ -43,7 +44,7 @@ async function main() {
   const quiz = path.join(app, 'src/app/quiz/[levelId]');
   await fs.rename(path.join(quiz, 'page.tsx'), path.join(quiz, '_quiz-client.tsx'));
   await fs.writeFile(path.join(quiz, 'page.tsx'), `import QuizPage from './_quiz-client';\nexport const dynamicParams=false;\nexport function generateStaticParams(){return ${JSON.stringify(catalogue.map(course => ({ levelId: course.id })))};}\nexport default async function Page(props:{params:Promise<{levelId:string}>}){const params=await props.params;return <QuizPage params={params}/>;}\n`);
-  const { default: routes } = await import(path.join(root, 'src/lib/english-routes.mjs'));
+  const { default: routes } = await import(pathToFileURL(path.join(root, 'src/lib/english-routes.mjs')).href);
   // Generate the actual English route tree, so static HTML and client navigation agree.
   for (const [legacy, english] of Object.entries(routes)) {
     const from = path.join(app, 'src/app', legacy), to = path.join(app, 'src/app', english);
