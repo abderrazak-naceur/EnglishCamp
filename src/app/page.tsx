@@ -18,18 +18,16 @@ export default function WelcomePage() {
           <p className="camp-welcome-description">Practise real conversations and build your English, one short lesson at a time.</p>
           <div className="camp-welcome-ctas">
             <Button asChild>
-              <Link className="camp-welcome-primary" href="/invite?view=request">
-                Request access
+              <Link className="camp-welcome-primary" href="/learning-home">
+                Start learning
                 <ArrowRight aria-hidden="true" size={18} />
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link className="camp-welcome-secondary" href="/invite?view=signin&next=/learning-home" aria-describedby="welcome-code-note">
-                Let’s do it
-              </Link>
+              <Link className="camp-welcome-secondary" href="/levels/band4-5">Browse courses</Link>
             </Button>
           </div>
-          <p className="camp-welcome-hint" id="welcome-code-note">Use your invitation or recovery code.</p>
+          <p className="camp-welcome-hint">Free to use. No invitation needed.</p>
         </div>
       </section>
     </div>

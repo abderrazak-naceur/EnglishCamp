@@ -204,3 +204,15 @@
   .camp-welcome-motion-control { display: none; }
   .camp-welcome-ctas a { transition: none; }
 }
+
+/* Editorial refinement: calmer type, flatter controls, more breathing room. */
+.camp-welcome-copy h1 { font-size: clamp(2.3rem, 4.8vw, 4.25rem); line-height: 1.04; }
+.camp-welcome-description { margin-block-start: 1.4rem; }
+.camp-welcome-ctas { margin-block-start: 2.2rem; gap: 12px; }
+.camp-welcome-ctas a { border-radius: 999px; box-shadow: none; }
+.camp-welcome-ctas a:active { transform: scale(.985); box-shadow: none; }
+@media (min-width: 741px) {
+  .camp-welcome-layout { min-height: calc(100svh - 120px); padding-block: 32px; }
+  .camp-welcome-copy { text-align: start; }
+  .camp-welcome-description, .camp-welcome-ctas, .camp-welcome-hint { margin-inline: 0; }
+}

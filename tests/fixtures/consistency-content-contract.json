@@ -203,7 +203,7 @@
     },
     "src/app/page.tsx": {
       "before": "dd8d13298d7dc1ad99d2af8f2a01799700322107e50c62e67c295cdc587afa36",
-      "after": "bcd56d431ec51f66c46a157575973c8b85d372cf7279a79ca15f8cd921159040"
+      "after": "4dcaf72c50513b505eba00e7fdc539fc5749da977aaa5c49f283ef07a38f269b"
     },
     "src/app/partizipien-als-adjektive/page.tsx": {
       "before": "57d076670010208f52acb7d761cd495ba870eadb06649afa43c4bad9c1cec655",
