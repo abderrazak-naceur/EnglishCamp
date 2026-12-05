@@ -40,7 +40,7 @@ test('F01/F05/F10/F16: delivery and deployment rules stay in place',()=>{
  const pr=fs.readFileSync('.github/workflows/pull-request-checks.yml','utf8');
  for(const step of ['pull_request:','npm run lint','npm run build:cloudflare','npm test'])assert.ok(pr.includes(step),step);
  const config=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
- assert.equal(config.vars.INVITATION_REQUIRED,'true','per-learner AI and speech quotas need invitation access');
+ assert.equal(config.vars.INVITATION_REQUIRED,'false','this deployment is open to everyone; see docs/deployment-rules.md');
  assert.equal(config.observability.enabled,true);
  assert.ok(fs.readFileSync('docs/deployment-rules.md','utf8').includes('INVITATION_REQUIRED'));
 });

@@ -3,7 +3,7 @@
 These rules keep production safe. `tests/audit-fixes.test.cjs` fails if the configuration breaks them.
 
 ## Access and quotas
-- `INVITATION_REQUIRED` must stay `"true"` in production. Per-learner daily limits for the English coach, pronunciation and natural audio (text-to-speech) need a signed-in learner. With invitations off, only the per-IP and global limits remain.
+- `INVITATION_REQUIRED` is `"false"` in production: the site is open to everyone. Per-learner daily limits for the English coach, pronunciation and natural audio (text-to-speech) need a signed-in learner, so only the per-IP and global limits protect paid services. Review those limits before adding AI or speech keys.
 - Optional Worker vars (defaults in brackets):
   - `AI_COACH_DAILY_PER_LEARNER` [20], `AI_PRONUNCIATION_DAILY_PER_LEARNER` [1]
   - `AI_COACH_DAILY_GLOBAL` [200], `AI_PRONUNCIATION_DAILY_GLOBAL` [100]: shared by all learners; size them from the usage cost audit.
