@@ -1,5 +1,5 @@
 /** Post-deployment check. Only a dedicated synthetic profile may be supplied; no secret is logged. */
-const origin = 'https://englishcamp.yahyanaim2001.workers.dev';
+const origin = (process.env.ENGLISHCAMP_SITE_URL || 'https://englishcamp.yahyanaim2001.workers.dev').replace(/\/+$/, '');
 const routes = ['/learning-home', '/vocabulary', '/grammar/cheat-sheet', '/levels/band4-5', '/mock-exam', '/shadowing-english'];
 
 async function checkLiveSite(fetcher = fetch, profile) {
